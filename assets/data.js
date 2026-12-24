@@ -99,5 +99,110 @@ window.MATCOM = {
     { sample: true, date: "2026-11-12", tag: "Announcement", title: "Introducing Matcom Research", href: "about.html" },
     { sample: true, date: "2026-10-28", tag: "Research", title: "Our research agenda: six open directions", href: "research.html" },
     { sample: true, date: "2026-10-03", tag: "Community", title: "Open problems we would like help with", href: "publications.html" }
+  ],
+
+  // Shown on each role page under "About the team". A role's `team` is one of these ids.
+  teams: [
+    { id: "research", name: "Research", about: "Researchers at Matcom Research work across six areas, from the foundations of learning to discrete mathematics. They state problems precisely, prove what can be proved, and test the rest with computation." },
+    { id: "engineering", name: "Engineering", about: "Engineers build the solvers, libraries and experiment tooling that the research depends on. They work on the same problems as the mathematicians, at the same table." },
+    { id: "programmes", name: "Student programmes", about: "Student programmes bring people early in their careers into live research problems, working closely with a mentor from one of our research areas." },
+    { id: "operations", name: "Operations", about: "Operations keeps the group running, so that researchers and engineers can spend their time on the work." }
+  ],
+
+  /*
+   * Open roles (careers.html, and role.html?id=<id> for each one).
+   * area:  optional research area id
+   * apply: optional link to an application form. Without it, "Apply now" emails
+   *        the address above. With neither set, the site says applications are not open yet.
+   */
+  roles: [
+    {
+      sample: true, id: "ai-research-engineer", title: "AI Research Engineer",
+      team: "engineering", area: "foundations", location: "On-site", type: "Full-time", apply: "",
+      about: "You will work with researchers to turn ideas about how models learn into working experiments, and turn the results into code others can use.",
+      duties: ["Implement new model architectures and training methods from papers and from our own research", "Design and run experiments, including the ablations that show why a method works", "Release clean, reproducible code alongside our papers"],
+      fit: ["Strong Python skills and experience with PyTorch or JAX", "A good grasp of the mathematics behind machine learning", "Care in checking results before trusting them"],
+      bonus: ["Experience with distributed training", "Contributions to published research or open-source machine learning projects"]
+    },
+    {
+      sample: true, id: "ml-engineer", title: "ML Engineer",
+      team: "engineering", location: "Remote", type: "Full-time", apply: "",
+      about: "You will build and run the systems that train, evaluate and serve our models, so that research results hold up in everyday use.",
+      duties: ["Build reliable pipelines for data, training and evaluation", "Make models faster and cheaper to train and run", "Monitor deployed models, and find the cause when their behaviour changes"],
+      fit: ["Experience taking machine learning models from prototype to production", "Solid software engineering habits, including testing and code review", "Experience with PyTorch, JAX or a similar framework"],
+      bonus: ["Experience with Kubernetes or cloud infrastructure", "Experience with GPU performance profiling"]
+    },
+    {
+      sample: true, id: "data-scientist", title: "Data Scientist",
+      team: "research", area: "probability", location: "Remote", type: "Full-time", apply: "",
+      about: "You will design the analyses that tell us what our data and experiments do, and do not, support.",
+      duties: ["Analyse experimental results and quantify their uncertainty", "Design experiments and evaluations with sound statistics", "Prepare and document datasets for research and public release"],
+      fit: ["A strong grounding in statistics and experimental design", "Fluency in Python or R, and in SQL", "The ability to explain findings clearly, including their limits"],
+      bonus: ["Experience with Bayesian methods or causal inference", "Experience working with scientific data"]
+    },
+    {
+      sample: true, id: "research-scientist-foundations", title: "Research Scientist, Foundations of Learning",
+      team: "research", area: "foundations", location: "On-site", type: "Full-time", apply: "",
+      about: "You will develop theory that explains why learning systems generalise and where they fail, and test it against real training runs.",
+      duties: ["Set and pursue a research agenda on generalisation, training dynamics or the limits of inference", "Prove results, and design experiments that could show them to be wrong", "Write papers and release the code behind them"],
+      fit: ["A research record in mathematics, statistics, computer science or a related field", "Comfort moving between proofs and numerical experiments", "Clear writing, including about what is not yet known"],
+      bonus: ["Experience training models at scale", "Work in high-dimensional probability or optimisation"]
+    },
+    {
+      sample: true, id: "research-scientist-ai-for-mathematics", title: "Research Scientist, AI for Mathematics",
+      team: "research", area: "ai-for-math", location: "Remote", type: "Full-time", apply: "",
+      about: "You will build systems that search for patterns, propose conjectures and assist with formal proof, together with the mathematicians who use them.",
+      duties: ["Design learning and search methods for mathematical discovery", "Connect models to proof assistants so that results can be checked", "Choose open problems where a machine could make a real difference"],
+      fit: ["A research background in machine learning, mathematics or both", "Strong programming skills in Python or a similar language", "Interest in how mathematicians actually work"],
+      bonus: ["Experience with Lean, Rocq or Isabelle", "Published work in combinatorics, algebra or number theory"]
+    },
+    {
+      sample: true, id: "research-engineer-scientific-computing", title: "Research Engineer, Scientific Computing",
+      team: "engineering", area: "scientific-computing", location: "On-site", type: "Full-time", apply: "",
+      about: "You will turn new numerical methods into solvers that are fast, stable and usable by other people.",
+      duties: ["Implement and benchmark solvers for differential equations", "Combine classical integrators with learned components while keeping error under control", "Maintain open-source releases, with documentation and tests"],
+      fit: ["Experience writing numerical software", "Working knowledge of numerical analysis", "Care for reproducible results"],
+      bonus: ["GPU or distributed computing experience", "Contributions to open-source scientific libraries"]
+    },
+    {
+      sample: true, id: "software-engineer-research-tools", title: "Software Engineer, Research Tools",
+      team: "engineering", location: "Remote", type: "Full-time", apply: "",
+      about: "You will build the shared tools researchers use to run experiments, track results and publish code and data.",
+      duties: ["Build and run tooling for experiments and data", "Work with researchers to find and remove what slows them down", "Prepare code and datasets for public release"],
+      fit: ["Experience building and maintaining software that others rely on", "Good judgement about what to build and what to leave out", "Willingness to learn the research well enough to support it"],
+      bonus: ["Experience in a research setting", "Experience running compute clusters"]
+    },
+    {
+      sample: true, id: "postdoctoral-researcher-probability", title: "Postdoctoral Researcher, Probability and Statistics",
+      team: "research", area: "probability", location: "On-site", type: "Fixed-term", apply: "",
+      about: "You will work on uncertainty quantification and high-dimensional inference, with room to develop your own direction.",
+      duties: ["Carry out original research, alone and with others", "Publish and present the results", "Help to mentor students and interns"],
+      fit: ["A PhD, completed or close to completion, in statistics, probability or a related field", "Evidence of independent research", "Interest in methods that report their own confidence honestly"],
+      bonus: ["Experience with applied inference problems"]
+    },
+    {
+      sample: true, id: "research-intern-discrete-mathematics", title: "Research Intern, Discrete Mathematics",
+      team: "programmes", area: "discrete", location: "On-site", type: "Internship", apply: "",
+      about: "You will take on a focused problem in graph theory, coding theory or complexity with a mentor, and write up what you find.",
+      duties: ["Work on one well-defined research problem", "Use computation to explore examples and test conjectures", "Present your results to the group"],
+      fit: ["Current study in mathematics, computer science or a related subject", "A solid grounding in proof and combinatorics", "Some programming experience"],
+      bonus: ["A previous research project"]
+    },
+    {
+      sample: true, id: "research-intern-optimisation", title: "Research Intern, Optimisation and Algorithms",
+      team: "programmes", area: "optimization", location: "Remote", type: "Internship", apply: "",
+      about: "You will study how algorithms behave on the problems that matter in practice, and where worst-case bounds mislead.",
+      duties: ["Implement and compare optimisation methods", "Look for structure that explains the results", "Document the work so that others can build on it"],
+      fit: ["Current study in mathematics, computer science or a related subject", "Coursework in optimisation or algorithms", "Programming experience in Python, Julia or C++"],
+      bonus: ["Experience with solvers or competitive programming"]
+    },
+    {
+      sample: true, id: "research-operations-lead", title: "Research Operations Lead",
+      team: "operations", location: "On-site", type: "Full-time", apply: "",
+      about: "You will run the day-to-day work that lets a small research group stay focused, from hiring and events to collaborations.",
+      duties: ["Coordinate hiring, onboarding and visitors", "Organise seminars and workshops", "Support collaborations with other research groups"],
+      fit: ["Experience running operations in a research, academic or technical setting", "Organised, clear communication", "Comfort building simple processes from nothing"],
+      bonus: ["Experience with grants or research partnerships"]
+    }
   ]
 };

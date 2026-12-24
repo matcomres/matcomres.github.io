@@ -21,8 +21,9 @@
     '<stop offset="0" stop-color="#3b6bff"/><stop offset="1" stop-color="#2e96ff"/></linearGradient></defs>' +
     '<rect width="32" height="32" rx="9" fill="url(#lg)"/>' +
     '<path d="M6 21c3.2 0 3.2-10 6.6-10s3.4 10 6.8 10 3.4-10 6.6-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
-  var PAGES = [["research.html", "Research"], ["publications.html", "Publications"], ["about.html", "About"]];
+  var PAGES = [["research.html", "Research"], ["publications.html", "Publications"], ["about.html", "About"], ["careers.html", "Careers"]];
   var here = location.pathname.split("/").pop() || "index.html";
+  if (here === "role.html") here = "careers.html"; // role pages sit under Careers in the nav
 
   var header = $("#site-header");
   if (header) {
@@ -304,6 +305,108 @@
     });
     search.addEventListener("input", function () { state.q = search.value.trim(); renderPubs(); });
     renderPubs();
+  }
+
+  /* ---------- Careers ---------- */
+  var roles = D.roles || [];
+  var teamById = {};
+  (D.teams || []).forEach(function (t) { teamById[t.id] = t; });
+  var teamName = function (r) { return teamById[r.team] ? teamById[r.team].name : r.team; };
+  var roleHref = function (r) { return "role.html?id=" + encodeURIComponent(r.id); };
+  var applyHref = function (r) {
+    return r.apply || (D.email ? "mailto:" + D.email + "?subject=" + encodeURIComponent("Application: " + r.title) : "");
+  };
+
+  if ((el = $("#roles"))) {
+    var form = $("#role-filters"), roleCount = $("#role-count"), clear = $("#role-clear");
+    var KEYS = ["q", "team", "location", "type"];
+    var fill = function (key, all, options) {
+      form.elements[key].innerHTML = '<option value="">' + all + "</option>" + options.map(function (o) {
+        return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>";
+      }).join("");
+    };
+    var distinct = function (key) {
+      return roles.map(function (r) { return r[key]; })
+        .filter(function (v, i, a) { return a.indexOf(v) === i; }).sort()
+        .map(function (v) { return [v, v]; });
+    };
+    fill("team", "All teams", (D.teams || []).filter(function (t) {
+      return roles.some(function (r) { return r.team === t.id; });
+    }).map(function (t) { return [t.id, t.name]; }));
+    fill("location", "All locations", distinct("location"));
+    fill("type", "All types", distinct("type"));
+
+    // Filters live in the URL, so a filtered list can be shared and survives the back button.
+    var params = new URLSearchParams(location.search);
+    KEYS.forEach(function (k) {
+      form.elements[k].value = params.get(k) || "";
+      if (form.elements[k].selectedIndex === -1) form.elements[k].value = "";
+    });
+
+    var renderRoles = function () {
+      var f = {}, qs = new URLSearchParams();
+      KEYS.forEach(function (k) { f[k] = form.elements[k].value.trim(); if (f[k]) qs.set(k, f[k]); });
+      var words = f.q.toLowerCase().split(/\s+/);
+      var list = roles.filter(function (r) {
+        var area = areaById[r.area];
+        var text = [r.title, teamName(r), r.location, r.type, area ? area.name : "", r.about].join(" ").toLowerCase();
+        return (!f.team || r.team === f.team) && (!f.location || r.location === f.location) &&
+          (!f.type || r.type === f.type) && words.every(function (w) { return text.indexOf(w) > -1; });
+      }).sort(function (a, b) { return a.title.localeCompare(b.title); });
+      roleCount.textContent = list.length + (list.length === 1 ? " role" : " roles");
+      clear.hidden = !qs.toString();
+      el.innerHTML = list.length ? list.map(function (r) {
+        var apply = applyHref(r);
+        return '<li class="role"><div><h2><a href="' + esc(roleHref(r)) + '">' + esc(r.title) + "</a></h2>" +
+          '<p class="meta"><span>' + esc(teamName(r)) + '</span><span class="dot">' + esc(r.type) + "</span>" + sampleTag(r) + "</p></div>" +
+          '<span class="where">' + esc(r.location) + "</span>" +
+          (apply ? '<a class="btn btn--tonal" href="' + esc(apply) + '" aria-label="Apply now: ' + esc(r.title) + '">Apply now</a>'
+            : '<a class="btn btn--tonal" href="' + esc(roleHref(r)) + '" aria-label="View role: ' + esc(r.title) + '">View role</a>') + "</li>";
+      }).join("") : '<li class="empty">' + (roles.length ? "No roles match those filters." : "There are no open roles at the moment.") + "</li>";
+      history.replaceState(null, "", location.pathname + (qs.toString() ? "?" + qs : "") + location.hash);
+    };
+    form.addEventListener("input", renderRoles);
+    form.addEventListener("submit", function (e) { e.preventDefault(); });
+    clear.addEventListener("click", function () {
+      KEYS.forEach(function (k) { form.elements[k].value = ""; });
+      renderRoles();
+      form.elements.q.focus();
+    });
+    renderRoles();
+  }
+
+  if ((el = $("#role"))) {
+    var roleId = new URLSearchParams(location.search).get("id");
+    var role = roles.filter(function (r) { return r.id === roleId; })[0];
+    if (!role) {
+      document.title = "Role not found — " + D.org;
+      el.innerHTML = '<section class="page-hero"><div class="wrap"><span class="eyebrow">Careers</span>' +
+        '<h1 class="h-lg">This role is not listed.</h1><p class="lede">It may have been filled or removed.</p>' +
+        '<div class="actions"><a class="btn btn--primary" href="careers.html">See open roles</a></div></div></section>';
+    } else {
+      document.title = role.title + " — " + D.org;
+      var team = teamById[role.team], roleArea = areaById[role.area], href = applyHref(role);
+      var applyBtn = href ? '<a class="btn btn--primary" href="' + esc(href) + '">Apply now</a>'
+        : '<p class="muted">Applications for this role are not open yet.</p>';
+      var block = function (title, body) { return "<section><h2>" + title + "</h2>" + body + "</section>"; };
+      var bullets = function (title, items) {
+        return items && items.length ? block(title, "<ul>" + items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>") : "";
+      };
+      var fact = function (k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; };
+      el.innerHTML =
+        '<section class="page-hero role-hero"><div class="wrap"><a class="link muted" href="careers.html">← All roles</a>' +
+        '<h1 class="h-lg">' + esc(role.title) + "</h1>" + (role.sample ? "<p>" + sampleTag(role) + "</p>" : "") +
+        '<div class="actions">' + applyBtn + "</div></div></section>" +
+        '<div class="wrap role-body"><dl class="facts">' + fact("Team", esc(teamName(role))) + fact("Location", esc(role.location)) +
+        fact("Type", esc(role.type)) +
+        (roleArea ? fact("Research area", '<a href="research.html#' + roleArea.id + '">' + esc(roleArea.name) + "</a>") : "") + "</dl>" +
+        '<div class="role-text">' +
+        (team ? block("About the team", "<p>" + esc(team.about) + "</p>") : "") +
+        block("About the role", "<p>" + esc(role.about) + "</p>") +
+        bullets("What you will do", role.duties) + bullets("What we are looking for", role.fit) + bullets("Helpful, but not required", role.bonus) +
+        block("About " + esc(D.org), "<p>Matcom Research is a research group working where mathematics and computation meet. We work in small teams, choose problems for their importance, and publish papers, code and data wherever we can. <a href=\"about.html\">Read more about how we work</a>.</p>") +
+        '<div class="actions">' + applyBtn + '<a class="btn btn--tonal" href="careers.html">See all roles</a></div></div></div>';
+    }
   }
 
   mountArt(document);
