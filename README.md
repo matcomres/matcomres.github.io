@@ -25,6 +25,10 @@ Longer prose (hero text, mission, principles) is in the HTML pages themselves.
 | `assets/style.css` | All styling (colour tokens at the top) |
 | `assets/site.js` | Header, footer, rendering, generative artwork |
 
+## After changing anything in `assets/`
+
+Raise the `?v=` number on the `assets/` links in every HTML page. Browsers keep these files for about 10 minutes, and a new page running with an old script can break.
+
 ## Preview locally
 
 ```sh
