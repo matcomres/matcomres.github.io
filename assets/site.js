@@ -23,7 +23,7 @@
     '<path d="M6 21c3.2 0 3.2-10 6.6-10s3.4 10 6.8 10 3.4-10 6.6-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var PAGES = [["research.html", "Research"], ["publications.html", "Publications"], ["about.html", "About"], ["careers.html", "Careers"]];
   var here = location.pathname.split("/").pop() || "index.html";
-  if (here === "role.html") here = "careers.html"; // role pages sit under Careers in the nav
+  if (here === "role.html" || here === "apply.html") here = "careers.html"; // role pages sit under Careers in the nav
 
   var header = $("#site-header");
   if (header) {
@@ -313,55 +313,144 @@
   (D.teams || []).forEach(function (t) { teamById[t.id] = t; });
   var teamName = function (r) { return teamById[r.team] ? teamById[r.team].name : r.team; };
   var roleHref = function (r) { return "role.html?id=" + encodeURIComponent(r.id); };
-  var applyHref = function (r) {
-    return r.apply || (D.email ? "mailto:" + D.email + "?subject=" + encodeURIComponent("Application: " + r.title) : "");
-  };
+  var applyHref = function (r) { return r.apply || "apply.html?id=" + encodeURIComponent(r.id); };
 
   if ((el = $("#roles"))) {
     var openRoles = roles.slice().sort(function (a, b) { return a.title.localeCompare(b.title); });
     $("#role-count").textContent = openRoles.length + (openRoles.length === 1 ? " role" : " roles");
     el.innerHTML = openRoles.length ? openRoles.map(function (r) {
-      var apply = applyHref(r);
       return '<li class="role"><div><h2><a href="' + esc(roleHref(r)) + '">' + esc(r.title) + "</a></h2>" +
         '<p class="meta"><span>' + esc(teamName(r)) + '</span><span class="dot">' + esc(r.type) + "</span>" + sampleTag(r) + "</p></div>" +
         '<span class="where">' + esc(r.location) + "</span>" +
-        (apply ? '<a class="btn btn--tonal" href="' + esc(apply) + '" aria-label="Apply now: ' + esc(r.title) + '">Apply now</a>'
-          : '<a class="btn btn--tonal" href="' + esc(roleHref(r)) + '" aria-label="View role: ' + esc(r.title) + '">View role</a>') + "</li>";
+        '<a class="btn btn--tonal" href="' + esc(applyHref(r)) + '" aria-label="Apply now: ' + esc(r.title) + '">Apply now</a></li>';
     }).join("") : '<li class="empty">There are no open roles at the moment.</li>';
   }
 
-  if ((el = $("#role"))) {
-    var roleId = new URLSearchParams(location.search).get("id");
-    var role = roles.filter(function (r) { return r.id === roleId; })[0];
-    if (!role) {
+  // Shared by role.html and apply.html: heading, tabs and the facts column around `body`.
+  var roleLayout = function (r, tab, body) {
+    var area = areaById[r.area];
+    var fact = function (k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; };
+    var link = function (name, href) {
+      return '<a href="' + esc(href) + '"' + (name === tab ? ' aria-current="page"' : "") + ">" + name + "</a>";
+    };
+    return '<section class="page-hero role-hero"><div class="wrap"><a class="link muted" href="careers.html">← All roles</a>' +
+      '<h1 class="h-lg">' + esc(r.title) + "</h1>" + (r.sample ? "<p>" + sampleTag(r) + "</p>" : "") +
+      (tab === "Overview" ? '<div class="actions"><a class="btn btn--primary" href="' + esc(applyHref(r)) + '">Apply now</a></div>' : "") +
+      "</div></section>" +
+      '<div class="wrap role-body"><dl class="facts">' + fact("Team", esc(teamName(r))) + fact("Location", esc(r.location)) +
+      fact("Type", esc(r.type)) +
+      (area ? fact("Research area", '<a href="research.html#' + area.id + '">' + esc(area.name) + "</a>") : "") + "</dl>" +
+      '<div class="role-text"><nav class="tabs" aria-label="Role">' + link("Overview", roleHref(r)) + link("Application", applyHref(r)) + "</nav>" +
+      body + "</div></div>";
+  };
+  var roleFromUrl = function (root) {
+    var id = new URLSearchParams(location.search).get("id");
+    var found = roles.filter(function (r) { return r.id === id; })[0];
+    if (!found) {
       document.title = "Role not found — " + D.org;
-      el.innerHTML = '<section class="page-hero"><div class="wrap"><span class="eyebrow">Careers</span>' +
+      root.innerHTML = '<section class="page-hero"><div class="wrap"><span class="eyebrow">Careers</span>' +
         '<h1 class="h-lg">This role is not listed.</h1><p class="lede">It may have been filled or removed.</p>' +
         '<div class="actions"><a class="btn btn--primary" href="careers.html">See open roles</a></div></div></section>';
-    } else {
-      document.title = role.title + " — " + D.org;
-      var team = teamById[role.team], roleArea = areaById[role.area], href = applyHref(role);
-      var applyBtn = href ? '<a class="btn btn--primary" href="' + esc(href) + '">Apply now</a>'
-        : '<p class="muted">Applications for this role are not open yet.</p>';
-      var block = function (title, body) { return "<section><h2>" + title + "</h2>" + body + "</section>"; };
-      var bullets = function (title, items) {
-        return items && items.length ? block(title, "<ul>" + items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>") : "";
-      };
-      var fact = function (k, v) { return "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>"; };
-      el.innerHTML =
-        '<section class="page-hero role-hero"><div class="wrap"><a class="link muted" href="careers.html">← All roles</a>' +
-        '<h1 class="h-lg">' + esc(role.title) + "</h1>" + (role.sample ? "<p>" + sampleTag(role) + "</p>" : "") +
-        '<div class="actions">' + applyBtn + "</div></div></section>" +
-        '<div class="wrap role-body"><dl class="facts">' + fact("Team", esc(teamName(role))) + fact("Location", esc(role.location)) +
-        fact("Type", esc(role.type)) +
-        (roleArea ? fact("Research area", '<a href="research.html#' + roleArea.id + '">' + esc(roleArea.name) + "</a>") : "") + "</dl>" +
-        '<div class="role-text">' +
-        (team ? block("About the team", "<p>" + esc(team.about) + "</p>") : "") +
-        block("About the role", "<p>" + esc(role.about) + "</p>") +
-        bullets("What you will do", role.duties) + bullets("What we are looking for", role.fit) + bullets("Helpful, but not required", role.bonus) +
-        block("About " + esc(D.org), "<p>Matcom Research is a research group working where mathematics and computation meet. We work in small teams, choose problems for their importance, and publish papers, code and data wherever we can. <a href=\"about.html\">Read more about how we work</a>.</p>") +
-        '<div class="actions">' + applyBtn + '<a class="btn btn--tonal" href="careers.html">See all roles</a></div></div></div>';
     }
+    return found;
+  };
+
+  var role;
+  if ((el = $("#role")) && (role = roleFromUrl(el))) {
+    document.title = role.title + " — " + D.org;
+    var team = teamById[role.team];
+    var block = function (title, body) { return "<section><h2>" + title + "</h2>" + body + "</section>"; };
+    var bullets = function (title, items) {
+      return items && items.length ? block(title, "<ul>" + items.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>") : "";
+    };
+    el.innerHTML = roleLayout(role, "Overview",
+      (team ? block("About the team", "<p>" + esc(team.about) + "</p>") : "") +
+      block("About the role", "<p>" + esc(role.about) + "</p>") +
+      bullets("What you will do", role.duties) + bullets("What we are looking for", role.fit) + bullets("Helpful, but not required", role.bonus) +
+      block("About " + esc(D.org), "<p>Matcom Research is a research group working where mathematics and computation meet. We work in small teams, choose problems for their importance, and publish papers, code and data wherever we can. <a href=\"about.html\">Read more about how we work</a>.</p>") +
+      '<div class="actions"><a class="btn btn--primary" href="' + esc(applyHref(role)) + '">Apply now</a>' +
+      '<a class="btn btn--tonal" href="careers.html">See all roles</a></div>');
+  }
+
+  /* ---------- Application form ---------- */
+  if ((el = $("#apply")) && (role = roleFromUrl(el))) {
+    document.title = "Apply: " + role.title + " — " + D.org;
+    var accepting = !!D.applicationEndpoint && !role.sample;
+    var MAX_MB = 10;
+    var label = function (text, required) {
+      return text + (required ? '<span class="req" aria-hidden="true">*</span>' : ' <span class="opt">(optional)</span>');
+    };
+    var field = function (name, text, attrs, required, hint) {
+      return '<div class="field"><label for="f-' + name + '">' + label(text, required) + "</label>" +
+        (hint ? '<p class="hint" id="h-' + name + '">' + hint + "</p>" : "") +
+        '<input class="input" id="f-' + name + '" name="' + name + '" ' + attrs + (required ? " required" : "") +
+        (hint ? ' aria-describedby="h-' + name + '"' : "") + "></div>";
+    };
+    var yesNo = function (name, text) {
+      return '<fieldset class="field"><legend>' + label(text, true) + '</legend><div class="yesno">' +
+        ["Yes", "No"].map(function (v) {
+          return '<label><input type="radio" name="' + name + '" value="' + v + '" required><span>' + v + "</span></label>";
+        }).join("") + "</div></fieldset>";
+    };
+    el.innerHTML = roleLayout(role, "Application",
+      (accepting ? "" : '<p class="notice"><strong>Applications for this role are not open yet.</strong> You can look through the form, but it cannot be submitted.</p>') +
+      '<form class="apply-form" id="apply-form">' +
+      '<p class="hint">Fields marked <span class="req">*</span> are required.</p>' +
+      field("name", "Full name", 'type="text" autocomplete="name"', true) +
+      field("preferred_name", "Preferred name", 'type="text" autocomplete="nickname"', false) +
+      field("email", "Email", 'type="email" autocomplete="email" placeholder="name@example.com"', true) +
+      '<div class="field"><label for="f-resume">' + label("CV or résumé", true) + '</label><div class="drop">' +
+      '<input id="f-resume" name="resume" type="file" accept=".pdf,.doc,.docx" required aria-describedby="h-resume">' +
+      '<span class="btn btn--ghost" aria-hidden="true">Choose file</span><span id="h-resume" aria-live="polite"></span></div></div>' +
+      field("phone", "Phone number", 'type="tel" autocomplete="tel"', false) +
+      field("current_location", "Where are you currently located?", 'type="text" placeholder="City, country"', true) +
+      field("start_date", "When could you start?", 'type="date"', true) +
+      yesNo("work_authorised", "Are you authorised to work in the country where you would do this job?") +
+      yesNo("needs_sponsorship", "Will you need visa sponsorship, now or in the future?") +
+      (role.location === "On-site" ? yesNo("can_work_on_site", "Are you able to work on-site?") : "") +
+      field("website", "Website, publications or GitHub", 'type="url" placeholder="https://"', false) +
+      '<div class="field"><label for="f-more">' + label("Additional information", false) + "</label>" +
+      '<p class="hint" id="h-more">Anything else you would like us to know, such as why this role interests you.</p>' +
+      '<textarea class="input" id="f-more" name="additional_information" rows="5" aria-describedby="h-more"></textarea></div>' +
+      '<label class="check"><input type="checkbox" name="confirmed_accurate" value="Yes" required><span>I confirm that the information in this application is true and complete to the best of my knowledge.<span class="req" aria-hidden="true">*</span></span></label>' +
+      '<p class="form-error" id="apply-error" role="alert"></p>' +
+      '<button class="btn btn--primary" type="submit"' + (accepting ? ">Submit application" : " disabled>Applications not open yet") + "</button></form>");
+
+    var applyForm = $("#apply-form"), resume = $("#f-resume"), fileNote = $("#h-resume");
+    var showFile = function () {
+      var file = resume.files[0], tooBig = file && file.size > MAX_MB * 1048576;
+      var wrongType = file && !/\.(pdf|docx?)$/i.test(file.name); // dropped files bypass `accept`
+      var problem = tooBig ? "This file is larger than " + MAX_MB + " MB." : wrongType ? "Please choose a PDF or Word file." : "";
+      resume.setCustomValidity(problem);
+      fileNote.textContent = problem || (file ? file.name : "or drag and drop here. PDF or Word, up to " + MAX_MB + " MB.");
+      fileNote.classList.toggle("form-error", !!problem);
+    };
+    resume.addEventListener("change", showFile);
+    showFile();
+    applyForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!accepting) return;
+      var button = $("button", applyForm), error = $("#apply-error");
+      var data = new FormData(applyForm);
+      data.append("role", role.title);
+      data.append("role_id", role.id);
+      error.textContent = "";
+      button.disabled = true; button.textContent = "Submitting…";
+      fetch(D.applicationEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          var done = document.createElement("section");
+          done.tabIndex = -1;
+          done.innerHTML = "<h2>Application sent</h2><p>Thank you for applying for " + esc(role.title) + ".</p>" +
+            '<div class="actions"><a class="btn btn--tonal" href="careers.html">See all roles</a></div>';
+          applyForm.replaceWith(done);
+          done.focus();
+        })
+        .catch(function () {
+          error.textContent = "Your application could not be sent. Your answers are still here, so please try again.";
+          button.disabled = false; button.textContent = "Submit application";
+        });
+    });
   }
 
   mountArt(document);

@@ -10,7 +10,7 @@ Entries with `sample: true` are placeholders and show a dashed "Sample" tag on t
 
 News cards get an artwork picked by position; set `art` and `hue` on a news entry to choose one.
 
-To open a role for applications, set its `apply` link in `data.js`, or set the contact `email` and "Apply now" will email it. With neither, the role page says applications are not open yet. Delete a role from `roles` to close it.
+Every role has an "Apply now" button that opens its form in `apply.html`. This site has no server, so forms need somewhere to go: create a form with a service that accepts file uploads, and set its URL as `applicationEndpoint` in `data.js`. A role then accepts applications once its `sample: true` flag is removed. To use a form hosted elsewhere, set the role's `apply` link instead. Delete a role from `roles` to close it.
 
 Longer prose (hero text, mission, principles) is in the HTML pages themselves.
 
@@ -22,6 +22,7 @@ Longer prose (hero text, mission, principles) is in the HTML pages themselves.
 | `about.html` | Mission and principles |
 | `careers.html` | List of open roles |
 | `role.html` | One role, chosen by `?id=` |
+| `apply.html` | Application form for one role, chosen by `?id=` |
 | `assets/style.css` | All styling (colour tokens at the top) |
 | `assets/site.js` | Header, footer, rendering, generative artwork |
 

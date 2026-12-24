@@ -8,6 +8,10 @@ window.MATCOM = {
   github: "https://github.com/matcomres",
   email: "", // e.g. "hello@example.org" — when set, contact buttons become mailto links
 
+  // Where application forms (apply.html) are sent: the URL of a form service that accepts
+  // file uploads. While this is empty, forms can be viewed but not submitted.
+  applicationEndpoint: "",
+
   // art: rose | lissajous | attractor | waves | spiral | lattice     hue: 0-360
   areas: [
     {
@@ -112,8 +116,9 @@ window.MATCOM = {
   /*
    * Open roles (careers.html, and role.html?id=<id> for each one).
    * area:  optional research area id
-   * apply: optional link to an application form. Without it, "Apply now" emails
-   *        the address above. With neither set, the site says applications are not open yet.
+   * apply: optional link to an application form hosted elsewhere. Without it, "Apply now"
+   *        opens this site's own form, apply.html?id=<id>.
+   * Forms for roles marked `sample: true` can be viewed but never submitted.
    */
   roles: [
     {
