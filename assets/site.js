@@ -318,61 +318,16 @@
   };
 
   if ((el = $("#roles"))) {
-    var form = $("#role-filters"), roleCount = $("#role-count"), clear = $("#role-clear");
-    var KEYS = ["q", "team", "location", "type"];
-    var fill = function (key, all, options) {
-      form.elements[key].innerHTML = '<option value="">' + all + "</option>" + options.map(function (o) {
-        return '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>";
-      }).join("");
-    };
-    var distinct = function (key) {
-      return roles.map(function (r) { return r[key]; })
-        .filter(function (v, i, a) { return a.indexOf(v) === i; }).sort()
-        .map(function (v) { return [v, v]; });
-    };
-    fill("team", "All teams", (D.teams || []).filter(function (t) {
-      return roles.some(function (r) { return r.team === t.id; });
-    }).map(function (t) { return [t.id, t.name]; }));
-    fill("location", "All locations", distinct("location"));
-    fill("type", "All types", distinct("type"));
-
-    // Filters live in the URL, so a filtered list can be shared and survives the back button.
-    var params = new URLSearchParams(location.search);
-    KEYS.forEach(function (k) {
-      form.elements[k].value = params.get(k) || "";
-      if (form.elements[k].selectedIndex === -1) form.elements[k].value = "";
-    });
-
-    var renderRoles = function () {
-      var f = {}, qs = new URLSearchParams();
-      KEYS.forEach(function (k) { f[k] = form.elements[k].value.trim(); if (f[k]) qs.set(k, f[k]); });
-      var words = f.q.toLowerCase().split(/\s+/);
-      var list = roles.filter(function (r) {
-        var area = areaById[r.area];
-        var text = [r.title, teamName(r), r.location, r.type, area ? area.name : "", r.about].join(" ").toLowerCase();
-        return (!f.team || r.team === f.team) && (!f.location || r.location === f.location) &&
-          (!f.type || r.type === f.type) && words.every(function (w) { return text.indexOf(w) > -1; });
-      }).sort(function (a, b) { return a.title.localeCompare(b.title); });
-      roleCount.textContent = list.length + (list.length === 1 ? " role" : " roles");
-      clear.hidden = !qs.toString();
-      el.innerHTML = list.length ? list.map(function (r) {
-        var apply = applyHref(r);
-        return '<li class="role"><div><h2><a href="' + esc(roleHref(r)) + '">' + esc(r.title) + "</a></h2>" +
-          '<p class="meta"><span>' + esc(teamName(r)) + '</span><span class="dot">' + esc(r.type) + "</span>" + sampleTag(r) + "</p></div>" +
-          '<span class="where">' + esc(r.location) + "</span>" +
-          (apply ? '<a class="btn btn--tonal" href="' + esc(apply) + '" aria-label="Apply now: ' + esc(r.title) + '">Apply now</a>'
-            : '<a class="btn btn--tonal" href="' + esc(roleHref(r)) + '" aria-label="View role: ' + esc(r.title) + '">View role</a>') + "</li>";
-      }).join("") : '<li class="empty">' + (roles.length ? "No roles match those filters." : "There are no open roles at the moment.") + "</li>";
-      history.replaceState(null, "", location.pathname + (qs.toString() ? "?" + qs : "") + location.hash);
-    };
-    form.addEventListener("input", renderRoles);
-    form.addEventListener("submit", function (e) { e.preventDefault(); });
-    clear.addEventListener("click", function () {
-      KEYS.forEach(function (k) { form.elements[k].value = ""; });
-      renderRoles();
-      form.elements.q.focus();
-    });
-    renderRoles();
+    var openRoles = roles.slice().sort(function (a, b) { return a.title.localeCompare(b.title); });
+    $("#role-count").textContent = openRoles.length + (openRoles.length === 1 ? " role" : " roles");
+    el.innerHTML = openRoles.length ? openRoles.map(function (r) {
+      var apply = applyHref(r);
+      return '<li class="role"><div><h2><a href="' + esc(roleHref(r)) + '">' + esc(r.title) + "</a></h2>" +
+        '<p class="meta"><span>' + esc(teamName(r)) + '</span><span class="dot">' + esc(r.type) + "</span>" + sampleTag(r) + "</p></div>" +
+        '<span class="where">' + esc(r.location) + "</span>" +
+        (apply ? '<a class="btn btn--tonal" href="' + esc(apply) + '" aria-label="Apply now: ' + esc(r.title) + '">Apply now</a>'
+          : '<a class="btn btn--tonal" href="' + esc(roleHref(r)) + '" aria-label="View role: ' + esc(r.title) + '">View role</a>') + "</li>";
+    }).join("") : '<li class="empty">There are no open roles at the moment.</li>';
   }
 
   if ((el = $("#role"))) {

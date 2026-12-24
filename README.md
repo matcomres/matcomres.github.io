@@ -20,7 +20,7 @@ Longer prose (hero text, mission, principles) is in the HTML pages themselves.
 | `research.html` | Research areas |
 | `publications.html` | Publication list with search and filters |
 | `about.html` | Mission and principles |
-| `careers.html` | Open roles with search and filters |
+| `careers.html` | List of open roles |
 | `role.html` | One role, chosen by `?id=` |
 | `assets/style.css` | All styling (colour tokens at the top) |
 | `assets/site.js` | Header, footer, rendering, generative artwork |
