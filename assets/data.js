@@ -105,6 +105,19 @@ window.MATCOM = {
     { sample: true, date: "2026-10-03", tag: "Community", title: "Open problems we would like help with", href: "publications.html" }
   ],
 
+  /*
+   * Datasets (datasets.html), listed in this order.
+   * download: link to the file. Either a file in this repository, e.g. "downloads/name.zip"
+   *           (GitHub rejects files over 100 MB), or a full URL such as a Zenodo or GitHub release link.
+   * paper:    link to the paper. "" shows "Paper coming soon"; leave the line out if there is none.
+   * details:  optional short facts, e.g. ["CSV", "12 MB", "CC BY 4.0"]
+   */
+  datasets: [
+    { sample: true, name: "Loss Landscape Trajectories", description: "Training paths of small neural networks, recorded step by step, for studying how optimisers move through a loss landscape.", details: [], download: "", paper: "" },
+    { sample: true, name: "Parabolic PDE Benchmark", description: "Reference solutions to parabolic differential equations, for testing the accuracy and stability of learned solvers.", details: [], download: "", paper: "" },
+    { sample: true, name: "Small Extremal Graphs", description: "Graphs that are extremal for a range of forbidden subgraphs, for testing conjectures and guided search methods.", details: [], download: "", paper: "" }
+  ],
+
   // Shown on each role page under "About the team". A role's `team` is one of these ids.
   teams: [
     { id: "research", name: "Research", about: "Researchers at Matcom Research work across six areas, from the foundations of learning to discrete mathematics. They state problems precisely, prove what can be proved, and test the rest with computation." },

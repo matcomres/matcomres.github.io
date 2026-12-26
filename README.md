@@ -4,11 +4,13 @@ Static site for Matcom Research, served by GitHub Pages from the `main` branch. 
 
 ## Editing content
 
-Almost everything you will want to change is in [`assets/data.js`](assets/data.js): research areas, featured work, publications, news, teams, open roles, the GitHub link and the contact email.
+Almost everything you will want to change is in [`assets/data.js`](assets/data.js): research areas, featured work, publications, datasets, news, teams, open roles, the GitHub link and the contact email.
 
 Entries with `sample: true` are placeholders and show a dashed "Sample" tag on the site. Replace them with real content and remove the flag.
 
 News cards get an artwork picked by position; set `art` and `hue` on a news entry to choose one.
+
+To publish a dataset, add an entry to `datasets` in `data.js` with its `download` and `paper` links. Put files under 100 MB in a `downloads/` folder, and host larger ones elsewhere, such as Zenodo or a GitHub release.
 
 Every role has an "Apply now" button that opens its form in `apply.html`. This site has no server, so forms need somewhere to go: create a form with a service that accepts file uploads, and set its URL as `applicationEndpoint` in `data.js`. A role then accepts applications once its `sample: true` flag is removed. To use a form hosted elsewhere, set the role's `apply` link instead. Delete a role from `roles` to close it.
 
@@ -19,6 +21,7 @@ Longer prose (hero text, mission, principles) is in the HTML pages themselves.
 | `index.html` | Home |
 | `research.html` | Research areas |
 | `publications.html` | Publication list with search and filters |
+| `datasets.html` | Datasets to download, with paper links |
 | `about.html` | Mission and principles |
 | `careers.html` | List of open roles |
 | `role.html` | One role, chosen by `?id=` |

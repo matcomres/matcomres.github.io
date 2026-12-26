@@ -299,9 +299,23 @@ a.row:hover h3 { color: var(--accent); }
 .prose { max-width: 60ch; font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.45; }
 .prose p + p { margin-top: 1.1em; }
 
+/* ---------- Datasets ---------- */
+.dataset-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.dataset { display: grid; grid-template-columns: 1fr auto; gap: 24px clamp(32px, 6vw, 96px); align-items: center; padding: 36px 0; border-bottom: 1px solid var(--line); }
+.dataset h2 { font-size: clamp(1.375rem, 2.2vw, 2rem); line-height: 1.14; margin-bottom: 12px; }
+.dataset p { color: var(--muted); max-width: 62ch; }
+.dataset .meta { margin-top: 16px; }
+.dataset .meta span + span:not(.tag)::before { content: "·"; margin-right: 8px; }
+.dataset-links { display: grid; justify-items: center; gap: 14px; min-width: 220px; }
+.dataset-list .empty { padding: 48px 0; }
+@media (max-width: 720px) {
+  .dataset { grid-template-columns: 1fr; padding: 28px 0; }
+  .dataset-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+}
+
 /* ---------- Careers ---------- */
-.careers-hero { padding: clamp(40px, 5vw, 72px) 0 clamp(24px, 3vw, 40px); }
-.careers-hero h1 { margin: 12px 0 16px; }
+.careers-hero, .datasets-hero { padding: clamp(40px, 5vw, 72px) 0 clamp(24px, 3vw, 40px); }
+.careers-hero h1, .datasets-hero h1 { margin: 12px 0 16px; }
 .role-status { margin-bottom: 16px; color: var(--muted); }
 .role-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .role { position: relative; display: grid; grid-template-columns: 1fr 160px 140px; gap: 24px; align-items: center; padding: 28px 0; border-bottom: 1px solid var(--line); }

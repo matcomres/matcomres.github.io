@@ -21,8 +21,9 @@
     '<stop offset="0" stop-color="#3b6bff"/><stop offset="1" stop-color="#2e96ff"/></linearGradient></defs>' +
     '<rect width="32" height="32" rx="9" fill="url(#lg)"/>' +
     '<path d="M6 21c3.2 0 3.2-10 6.6-10s3.4 10 6.8 10 3.4-10 6.6-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
-  var PAGES = [["research.html", "Research"], ["publications.html", "Publications"], ["about.html", "About"], ["careers.html", "Careers"]];
+  var PAGES = [["research.html", "Research"], ["publications.html", "Publications"], ["datasets.html", "Datasets"], ["about.html", "About"], ["careers.html", "Careers"]];
   var here = location.pathname.split("/").pop() || "index.html";
+  if (here.indexOf(".") === -1) here += ".html"; // GitHub Pages also serves /datasets for datasets.html
   if (here === "role.html" || here === "apply.html") here = "careers.html"; // role pages sit under Careers in the nav
 
   var header = $("#site-header");
@@ -305,6 +306,19 @@
     });
     search.addEventListener("input", function () { state.q = search.value.trim(); renderPubs(); });
     renderPubs();
+  }
+
+  if ((el = $("#datasets"))) {
+    var datasets = D.datasets || [];
+    el.innerHTML = datasets.length ? datasets.map(function (d) {
+      var details = (d.details || []).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + sampleTag(d);
+      return '<li class="dataset"><div><h2>' + esc(d.name) + "</h2><p>" + esc(d.description) + "</p>" +
+        (details ? '<div class="meta">' + details + "</div>" : "") + '</div><div class="dataset-links">' +
+        (d.download ? '<a class="btn btn--primary" href="' + esc(d.download) + '" download aria-label="Download ' + esc(d.name) + '">Download</a>'
+          : '<button class="btn btn--tonal" type="button" disabled>Download coming soon</button>') +
+        (d.paper ? '<a class="link" href="' + esc(d.paper) + '" aria-label="Read the paper for ' + esc(d.name) + '">Read the paper ' + ARROW + "</a>"
+          : d.paper === "" ? '<span class="muted">Paper coming soon</span>' : "") + "</div></li>";
+    }).join("") : '<li class="empty">There are no datasets to download yet.</li>';
   }
 
   /* ---------- Careers ---------- */
