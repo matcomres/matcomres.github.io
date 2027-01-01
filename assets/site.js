@@ -11,7 +11,7 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ARROW = '<span class="arrow" aria-hidden="true">→</span>';
   var sampleTag = function (x) { return x.sample ? '<span class="tag tag--sample">Sample</span>' : ""; };
-  var contactHref = D.email ? "mailto:" + D.email : D.github;
+  var contactHref = D.email ? "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(D.email) : D.github;
   var areaById = {};
   D.areas.forEach(function (a) { areaById[a.id] = a; });
 
@@ -39,7 +39,7 @@
       }).join("") +
       '<div class="nav-actions">' +
       (D.email ? '<a class="btn btn--tonal" href="' + esc(D.github) + '">GitHub</a>' : "") +
-      '<a class="btn btn--primary" href="' + esc(contactHref) + '">Get in touch</a></div></nav></div>';
+      '<a class="btn btn--primary" href="' + esc(contactHref) + '" target="_blank" rel="noopener noreferrer">Get in touch</a></div></nav></div>';
     var toggle = $(".nav-toggle", header), nav = $(".nav", header);
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
@@ -67,13 +67,13 @@
       PAGES.map(function (p) { return '<li><a href="' + p[0] + '">' + p[1] + "</a></li>"; }).join("") +
       "</ul></div><div><h4>Connect</h4><ul>" +
       '<li><a href="' + esc(D.github) + '">GitHub</a></li>' +
-      (D.email ? '<li><a href="mailto:' + esc(D.email) + '">Email</a></li>' : "") +
+      (D.email ? '<li><a href="' + esc(contactHref) + '" target="_blank" rel="noopener noreferrer">Email</a></li>' : "") +
       '</ul></div></div><div class="legal"><a class="brand" href="index.html">' + LOGO +
       "<span>Matcom</span></a>" +
       '<div class="right"><span>© ' + new Date().getFullYear() + " " + esc(D.org) +
       '</span><a href="#top">Back to top ↑</a></div></div></div>';
   }
-  $$("[data-contact]").forEach(function (a) { a.href = contactHref; });
+  $$("[data-contact]").forEach(function (a) { a.href = contactHref; a.target = "_blank"; a.rel = "noopener noreferrer"; });
 
   /* ---------- Generative art ---------- */
   function rng(seed) {

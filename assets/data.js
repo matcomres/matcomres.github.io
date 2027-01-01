@@ -6,7 +6,7 @@
 window.MATCOM = {
   org: "Matcom",
   github: "https://github.com/matcomres",
-  email: "kirand@matcomresearch.com", // Contact buttons open an email to this address.
+  email: "kirand@matcomresearch.com", // Contact buttons open a Gmail draft to this address.
 
   // Where application forms (apply.html) are sent: the URL of a form service that accepts
   // file uploads. While this is empty, forms can be viewed but not submitted.
