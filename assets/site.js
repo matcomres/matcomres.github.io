@@ -282,7 +282,10 @@
     var state = { area: "all", q: "" };
     var publicationsRoot = el;
     var filters = $("#pub-filters"), search = $("#pub-search");
-    filters.innerHTML = [{ id: "all", name: "All" }].concat(D.areas).map(function (a) {
+    var publicationAreas = D.areas.filter(function (a) {
+      return D.publications.some(function (p) { return p.area === a.id; });
+    });
+    filters.innerHTML = [{ id: "all", name: "All" }].concat(publicationAreas).map(function (a) {
       return '<button class="chip" data-area="' + a.id + '" aria-pressed="' + (a.id === "all") + '">' + esc(a.name) + "</button>";
     }).join("");
     var renderPubs = function () {

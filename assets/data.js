@@ -112,15 +112,7 @@ window.MATCOM = {
       authors: "Rajakumar Jonganavar, Bhagya Athani and Hemant Sharma", venue: "Statistics & Probability Letters, 111055", year: 2026,
       area: "probability", href: "https://doi.org/10.1016/j.spl.2026.111055",
       description: "This paper studies shrinkage estimation for T-covariance tensors, focusing on invariance, exact oracle estimators and rates in high-dimensional settings."
-    },
-    { sample: true, title: "Implicit bias of gradient methods on overparameterised models", authors: "Matcom Research", venue: "Preprint", year: 2026, area: "foundations", href: "#" },
-    { sample: true, title: "Error-controlled neural surrogates for parabolic PDEs", authors: "Matcom Research", venue: "Preprint", year: 2026, area: "scientific-computing", href: "#" },
-    { sample: true, title: "Instance-dependent bounds for first-order methods", authors: "Matcom Research", venue: "Preprint", year: 2026, area: "optimization", href: "#" },
-    { sample: true, title: "Calibrated uncertainty for high-dimensional regression", authors: "Matcom Research", venue: "Preprint", year: 2025, area: "probability", href: "#" },
-    { sample: true, title: "Guided search for counterexamples in extremal combinatorics", authors: "Matcom Research", venue: "Preprint", year: 2025, area: "ai-for-math", href: "#" },
-    { sample: true, title: "Derandomising a family of expander constructions", authors: "Matcom Research", venue: "Preprint", year: 2025, area: "discrete", href: "#" },
-    { sample: true, title: "Autoformalisation as a retrieval problem", authors: "Matcom Research", venue: "Technical report", year: 2025, area: "ai-for-math", href: "#" },
-    { sample: true, title: "Sharp generalisation bounds from loss-landscape geometry", authors: "Matcom Research", venue: "Technical report", year: 2024, area: "foundations", href: "#" }
+    }
   ],
 
   news: [
