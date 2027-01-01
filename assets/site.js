@@ -280,6 +280,7 @@
 
   if ((el = $("#pubs"))) {
     var state = { area: "all", q: "" };
+    var publicationsRoot = el;
     var filters = $("#pub-filters"), search = $("#pub-search");
     filters.innerHTML = [{ id: "all", name: "All" }].concat(D.areas).map(function (a) {
       return '<button class="chip" data-area="' + a.id + '" aria-pressed="' + (a.id === "all") + '">' + esc(a.name) + "</button>";
@@ -290,11 +291,11 @@
         return (state.area === "all" || p.area === state.area) &&
           (!q || (p.title + " " + p.authors + " " + p.venue + " " + p.year).toLowerCase().indexOf(q) > -1);
       }).sort(function (a, b) { return b.year - a.year; });
-      el.innerHTML = list.length ? list.map(function (p) {
+      publicationsRoot.innerHTML = list.length ? list.map(function (p) {
         var linked = p.href && p.href !== "#";
         var open = linked ? '<a class="row" href="' + esc(p.href) + '">' : '<div class="row">';
         return open + '<span class="when">' + p.year + "</span><div><h3>" + esc(p.title) + '</h3><p class="sub">' +
-          esc(p.authors) + " · " + esc(p.venue) + '</p></div><span class="tags"><span class="tag">' +
+          esc(p.authors) + " · " + esc(p.venue) + '</p>' + (p.description ? '<p class="pub-description">' + esc(p.description) + '</p>' : '') + '</div><span class="tags"><span class="tag">' +
           esc(areaById[p.area] ? areaById[p.area].name : p.area) + "</span>" + sampleTag(p) + "</span>" + (linked ? "</a>" : "</div>");
       }).join("") : '<p class="empty">No publications match that filter.</p>';
     };

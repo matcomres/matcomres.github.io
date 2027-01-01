@@ -66,6 +66,18 @@ window.MATCOM = {
 
   highlights: [
     {
+      kicker: "Published research · Journal of Computational Algebra",
+      title: "The tensor fingerprint of a finite group",
+      text: "A computational approach to studying finite groups through the tensor products of their representations.",
+      href: "https://doi.org/10.1016/j.jaca.2026.100058", art: "lattice", hue: 228
+    },
+    {
+      kicker: "Published research · Statistics & Probability Letters",
+      title: "Tubal-scalar shrinkage of T-covariance tensors",
+      text: "Exploring invariant shrinkage methods and high-dimensional theory for tensor covariance estimation.",
+      href: "https://doi.org/10.1016/j.spl.2026.111055", art: "spiral", hue: 152
+    },
+    {
       sample: true,
       kicker: "Research",
       title: "A geometric view of how training finds simple solutions",
@@ -89,6 +101,18 @@ window.MATCOM = {
   ],
 
   publications: [
+    {
+      title: "The Tensor Fingerprint of a Finite Group: Definitions, Computations, and Open Questions",
+      authors: "Hemant Sharma", venue: "Journal of Computational Algebra, 21, 100058", year: 2027,
+      area: "discrete", href: "https://doi.org/10.1016/j.jaca.2026.100058",
+      description: "This paper introduces a tensor fingerprint built from the representation theory of finite groups. It combines theoretical results with computations to explore how the fingerprint captures group structure and where its limitations lie."
+    },
+    {
+      title: "Tubal-scalar shrinkage of T-covariance tensors: Invariance, exact oracles, and high-dimensional rates",
+      authors: "Rajakumar Jonganavar, Bhagya Athani and Hemant Sharma", venue: "Statistics & Probability Letters, 111055", year: 2026,
+      area: "probability", href: "https://doi.org/10.1016/j.spl.2026.111055",
+      description: "This paper studies shrinkage estimation for T-covariance tensors, focusing on invariance, exact oracle estimators and rates in high-dimensional settings."
+    },
     { sample: true, title: "Implicit bias of gradient methods on overparameterised models", authors: "Matcom Research", venue: "Preprint", year: 2026, area: "foundations", href: "#" },
     { sample: true, title: "Error-controlled neural surrogates for parabolic PDEs", authors: "Matcom Research", venue: "Preprint", year: 2026, area: "scientific-computing", href: "#" },
     { sample: true, title: "Instance-dependent bounds for first-order methods", authors: "Matcom Research", venue: "Preprint", year: 2026, area: "optimization", href: "#" },
