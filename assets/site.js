@@ -316,10 +316,13 @@
     var datasets = D.datasets || [];
     el.innerHTML = datasets.length ? datasets.map(function (d) {
       var details = (d.details || []).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + sampleTag(d);
+      var downloads = d.downloads || (d.download ? [{ href: d.download, label: "Download" }] : []);
       return '<li class="dataset"><div><h2>' + esc(d.name) + "</h2><p>" + esc(d.description) + "</p>" +
+        (d.uses ? '<p class="dataset-uses"><strong>Useful for:</strong> ' + esc(d.uses) + '</p>' : '') +
         (details ? '<div class="meta">' + details + "</div>" : "") + '</div><div class="dataset-links">' +
-        (d.download ? '<a class="btn btn--primary" href="' + esc(d.download) + '" download aria-label="Download ' + esc(d.name) + '">Download</a>'
+        (downloads.length ? downloads.map(function (file) { return '<a class="btn btn--primary" href="' + esc(file.href) + '" download aria-label="' + esc(file.label + ' ' + d.name) + '">' + esc(file.label) + '</a>'; }).join('')
           : '<button class="btn btn--tonal" type="button" disabled>Download coming soon</button>') +
+        (d.source ? '<a class="link" href="' + esc(d.source) + '">Dataset source ' + ARROW + '</a>' : '') +
         (d.paper ? '<a class="link" href="' + esc(d.paper) + '" aria-label="Read the paper for ' + esc(d.name) + '">Read the paper ' + ARROW + "</a>"
           : d.paper === "" ? '<span class="muted">Paper coming soon</span>' : "") + "</div></li>";
     }).join("") : '<li class="empty">There are no datasets to download yet.</li>';

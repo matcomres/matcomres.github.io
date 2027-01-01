@@ -129,9 +129,11 @@ window.MATCOM = {
    * details:  optional short facts, e.g. ["CSV", "12 MB", "CC BY 4.0"]
    */
   datasets: [
-    { sample: true, name: "Loss Landscape Trajectories", description: "Training paths of small neural networks, recorded step by step, for studying how optimisers move through a loss landscape.", details: [], download: "", paper: "" },
-    { sample: true, name: "Parabolic PDE Benchmark", description: "Reference solutions to parabolic differential equations, for testing the accuracy and stability of learned solvers.", details: [], download: "", paper: "" },
-    { sample: true, name: "Small Extremal Graphs", description: "Graphs that are extremal for a range of forbidden subgraphs, for testing conjectures and guided search methods.", details: [], download: "", paper: "" }
+    { name: "Indian Pines", description: "A hyperspectral scene of agricultural land, with original and corrected image data and ground-truth labels.", uses: "Land-cover classification, spectral analysis and hyperspectral image segmentation.", details: ["Hyperspectral imagery", "MAT files", "Ground truth included"], download: "downloads/indian-pines-hyperspectral.zip", source: "https://purr.purdue.edu/publications/1947/1" },
+    { name: "Pavia University", description: "A hyperspectral image of an urban university area, accompanied by ground-truth labels.", uses: "Urban land-cover classification, feature extraction and comparing hyperspectral imaging methods.", details: ["Hyperspectral imagery", "MAT files", "Ground truth included"], download: "downloads/pavia-university-hyperspectral.zip" },
+    { name: "Salinas", description: "A corrected hyperspectral image of an agricultural area, accompanied by ground-truth labels.", uses: "Crop and land-cover classification, dimensionality reduction and spectral analysis.", details: ["Hyperspectral imagery", "MAT files", "Ground truth included"], download: "downloads/salinas-hyperspectral.zip" },
+    { name: "Foreman and Akiyo", description: "Two QCIF video sequences, Foreman and Akiyo, in Y4M format. Individual frames can also be used for image-processing experiments.", uses: "Video compression, motion estimation, denoising and frame reconstruction.", details: ["Video sequences", "176 × 144", "Y4M"], download: "downloads/foreman-akiyo-qcif.zip" },
+    { name: "Video sequence collection", description: "Six Y4M sequences in two independent downloads. Part 1 contains Stefan, Mobile and Coastguard; part 2 contains Mother and Daughter, Hall Monitor and Carphone.", uses: "Video compression, motion estimation, denoising and frame-based image processing.", details: ["6 video sequences", "QCIF, CIF and SIF", "Y4M"], downloads: [{ label: "Download part 1", href: "downloads/video-sequences-part-1.zip" }, { label: "Download part 2", href: "downloads/video-sequences-part-2.zip" }] }
   ],
 
   // Shown on each role page under "About the team". A role's `team` is one of these ids.
