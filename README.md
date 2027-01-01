@@ -1,6 +1,6 @@
-# Matcom Research website
+# Matcom website
 
-Static site for Matcom Research, served by GitHub Pages from the `main` branch. No build step.
+Static site for Matcom, including Matcom Research and Matcom Finance, served by GitHub Pages from the `main` branch. No build step.
 
 ## Editing content
 
@@ -20,6 +20,7 @@ Longer prose (hero text, mission, principles) is in the HTML pages themselves.
 | --- | --- |
 | `index.html` | Home |
 | `research.html` | Research areas |
+| `finance.html` | Matcom Finance |
 | `publications.html` | Publication list with search and filters |
 | `datasets.html` | Datasets to download, with paper links |
 | `about.html` | Mission and principles |

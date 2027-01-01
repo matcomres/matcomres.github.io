@@ -4,7 +4,7 @@
  * site. Replace them with real content and delete the flag.
  */
 window.MATCOM = {
-  org: "Matcom Research",
+  org: "Matcom",
   github: "https://github.com/matcomres",
   email: "", // e.g. "hello@example.org" — when set, contact buttons become mailto links
 

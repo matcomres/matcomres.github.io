@@ -120,7 +120,7 @@ a.link:hover { color: var(--accent); }
 .nav .btn { min-height: 44px; padding: 0 20px; }
 .nav-toggle { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 9999px; }
 .nav-toggle span { display: block; width: 20px; height: 2px; margin: 5px auto; background: currentColor; border-radius: 2px; transition: transform .25s var(--ease); }
-@media (max-width: 860px) {
+@media (max-width: 1200px) {
   .nav-toggle { display: block; }
   .nav {
     position: absolute; top: var(--header-h); left: 0; right: 0;
@@ -159,6 +159,18 @@ a.link:hover { color: var(--accent); }
 
 .page-hero { padding: clamp(56px, 8vw, 128px) 0 clamp(40px, 5vw, 80px); }
 .page-hero h1 { margin: 16px 0 clamp(20px, 2.4vw, 32px); max-width: 15ch; }
+
+/* ---------- Matcom divisions ---------- */
+.division-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.division-card { display: flex; flex-direction: column; align-items: flex-start; min-height: 280px; padding: clamp(28px, 4vw, 48px); background: var(--surface-2); border-radius: var(--r-lg); }
+.division-card h3 { margin: 18px 0 14px; font-size: clamp(1.7rem, 2.5vw, 2.5rem); }
+.division-card p { color: var(--muted); max-width: 50ch; }
+.division-card .link { margin-top: auto; padding-top: 28px; }
+.finance-topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.finance-topic { padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.finance-topic h3 { font-size: 1.5rem; margin-bottom: 14px; }
+.finance-topic p { color: var(--muted); }
+@media (max-width: 720px) { .division-grid, .finance-topics { grid-template-columns: 1fr; } .division-card { min-height: 0; } }
 
 /* ---------- Section head ---------- */
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 56px); }
