@@ -120,7 +120,7 @@ a.link:hover { color: var(--accent); }
 .nav .btn { min-height: 44px; padding: 0 20px; }
 .nav-toggle { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: none; color: inherit; cursor: pointer; border-radius: 9999px; }
 .nav-toggle span { display: block; width: 20px; height: 2px; margin: 5px auto; background: currentColor; border-radius: 2px; transition: transform .25s var(--ease); }
-@media (max-width: 1200px) {
+@media (max-width: 1400px) {
   .nav-toggle { display: block; }
   .nav {
     position: absolute; top: var(--header-h); left: 0; right: 0;
@@ -159,6 +159,8 @@ a.link:hover { color: var(--accent); }
 
 .page-hero { padding: clamp(56px, 8vw, 128px) 0 clamp(40px, 5vw, 80px); }
 .page-hero h1 { margin: 16px 0 clamp(20px, 2.4vw, 32px); max-width: 15ch; }
+.about-hero { padding: clamp(40px, 5vw, 72px) 0; }
+.about-hero h1 { font-size: clamp(2.5rem, 6vw, 5.25rem); max-width: 19ch; }
 
 /* ---------- Matcom divisions ---------- */
 .division-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -174,13 +176,16 @@ a.link:hover { color: var(--accent); }
 
 /* ---------- Founders ---------- */
 .founder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+#founders .founder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#founders .founder-card { flex-direction: column; }
 .founder-card { display: flex; align-items: flex-start; gap: 24px; padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 .founder-portrait { width: 112px; height: 112px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 25%; }
 .founder-card h3 { font-size: clamp(1.5rem, 2vw, 2rem); }
 .founder-card p { color: var(--muted); margin-top: 14px; }
 .founder-card .founder-field { color: var(--accent); font-size: .9375rem; font-weight: 500; margin-top: 6px; }
 .founder-card .link { margin-top: 20px; }
-@media (max-width: 900px) { .founder-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1050px) { #founders .founder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) { .founder-grid, #founders .founder-grid { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .founder-card { flex-direction: column; } .founder-portrait { width: 96px; height: 96px; } }
 
 /* ---------- Section head ---------- */
@@ -430,7 +435,7 @@ textarea.input { resize: vertical; }
 @media (max-width: 720px) { .site-footer .cols { grid-template-columns: 1fr 1fr; } .site-footer .cols > :first-child { grid-column: 1 / -1; } }
 
 /* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal { opacity: 1; transform: none; }
 .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

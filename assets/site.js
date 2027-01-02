@@ -21,7 +21,7 @@
     '<stop offset="0" stop-color="#3b6bff"/><stop offset="1" stop-color="#2e96ff"/></linearGradient></defs>' +
     '<rect width="32" height="32" rx="9" fill="url(#lg)"/>' +
     '<path d="M6 21c3.2 0 3.2-10 6.6-10s3.4 10 6.8 10 3.4-10 6.6-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
-  var PAGES = [["research.html", "Matcom Research"], ["finance.html", "Matcom Finance"], ["publications.html", "Publications"], ["datasets.html", "Datasets"], ["about.html", "About"], ["careers.html", "Careers"]];
+  var PAGES = [["research.html", "Matcom Research"], ["finance.html", "Matcom Finance"], ["publications.html", "Publications"], ["datasets.html", "Datasets"], ["collaborate.html", "Collaborate"], ["about.html", "About"], ["careers.html", "Careers"]];
   var here = location.pathname.split("/").pop() || "index.html";
   if (here.indexOf(".") === -1) here += ".html"; // GitHub Pages also serves /datasets for datasets.html
   if (here === "role.html" || here === "apply.html") here = "careers.html"; // role pages sit under Careers in the nav
@@ -282,8 +282,9 @@
     var state = { area: "all", q: "" };
     var publicationsRoot = el;
     var filters = $("#pub-filters"), search = $("#pub-search");
-    var publicationAreas = D.areas.filter(function (a) {
-      return D.publications.some(function (p) { return p.area === a.id; });
+    var publicationAreas = [];
+    D.publications.forEach(function (p) {
+      if (!publicationAreas.some(function (a) { return a.id === p.area; })) publicationAreas.push({ id: p.area, name: p.category || (areaById[p.area] || {}).name || p.area });
     });
     filters.innerHTML = [{ id: "all", name: "All" }].concat(publicationAreas).map(function (a) {
       return '<button class="chip" data-area="' + a.id + '" aria-pressed="' + (a.id === "all") + '">' + esc(a.name) + "</button>";
@@ -299,7 +300,7 @@
         var open = linked ? '<a class="row" href="' + esc(p.href) + '">' : '<div class="row">';
         return open + '<span class="when">' + p.year + "</span><div><h3>" + esc(p.title) + '</h3><p class="sub">' +
           esc(p.authors) + " · " + esc(p.venue) + '</p>' + (p.description ? '<p class="pub-description">' + esc(p.description) + '</p>' : '') + '</div><span class="tags"><span class="tag">' +
-          esc(areaById[p.area] ? areaById[p.area].name : p.area) + "</span>" + sampleTag(p) + "</span>" + (linked ? "</a>" : "</div>");
+          esc(p.category || (areaById[p.area] || {}).name || p.area) + "</span>" + sampleTag(p) + "</span>" + (linked ? "</a>" : "</div>");
       }).join("") : '<p class="empty">No publications match that filter.</p>';
     };
     filters.addEventListener("click", function (e) {
@@ -322,7 +323,7 @@
         (details ? '<div class="meta">' + details + "</div>" : "") + '</div><div class="dataset-links">' +
         (downloads.length ? downloads.map(function (file) { return '<a class="btn btn--primary" href="' + esc(file.href) + '" download aria-label="' + esc(file.label + ' ' + d.name) + '">' + esc(file.label) + '</a>'; }).join('')
           : '<button class="btn btn--tonal" type="button" disabled>Download coming soon</button>') +
-        (d.source ? '<a class="link" href="' + esc(d.source) + '">Dataset source ' + ARROW + '</a>' : '') +
+        (d.source ? '<a class="link" href="' + esc(d.source) + '">Dataset reference ' + ARROW + '</a>' : '') +
         (d.paper ? '<a class="link" href="' + esc(d.paper) + '" aria-label="Read the paper for ' + esc(d.name) + '">Read the paper ' + ARROW + "</a>"
           : d.paper === "" ? '<span class="muted">Paper coming soon</span>' : "") + "</div></li>";
     }).join("") : '<li class="empty">There are no datasets to download yet.</li>';

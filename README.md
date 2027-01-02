@@ -23,6 +23,7 @@ Longer prose (hero text, mission, principles) is in the HTML pages themselves.
 | `finance.html` | Matcom Finance |
 | `publications.html` | Publication list with search and filters |
 | `datasets.html` | Datasets to download, with paper links |
+| `collaborate.html` | Research interests and collaboration contact |
 | `about.html` | Mission and principles |
 | `careers.html` | List of open roles |
 | `role.html` | One role, chosen by `?id=` |
