@@ -21,7 +21,7 @@
     '<stop offset="0" stop-color="#3b6bff"/><stop offset="1" stop-color="#2e96ff"/></linearGradient></defs>' +
     '<rect width="32" height="32" rx="9" fill="url(#lg)"/>' +
     '<path d="M6 21c3.2 0 3.2-10 6.6-10s3.4 10 6.8 10 3.4-10 6.6-10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
-  var PAGES = [["research.html", "Matcom Research"], ["finance.html", "Matcom Finance"], ["publications.html", "Publications"], ["datasets.html", "Datasets"], ["collaborate.html", "Collaborate"], ["about.html", "About"], ["careers.html", "Careers"]];
+  var PAGES = [["research.html", "Matcom Research"], ["finance.html", "Matcom Finance"], ["publications.html", "Publications"], ["datasets.html", "Resources"], ["collaborate.html", "Collaborate"], ["about.html", "About"], ["careers.html", "Careers"]];
   var here = location.pathname.split("/").pop() || "index.html";
   if (here.indexOf(".") === -1) here += ".html"; // GitHub Pages also serves /datasets for datasets.html
   if (here === "role.html" || here === "apply.html") here = "careers.html"; // role pages sit under Careers in the nav
